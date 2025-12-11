@@ -1,0 +1,66 @@
+package Seleniumpractise;
+
+import java.io.File;
+import java.io.IOException;
+import java.time.Duration;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class Screenshotassignment {
+
+	public static void main(String[] args) throws IOException {
+		// TODO Auto-generated method stub
+
+		WebDriver driver = new EdgeDriver();
+
+		driver.get("https://www.saucedemo.com/");
+
+		driver.manage().window().maximize();
+
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+		WebElement Accepted_usernames = driver.findElement(By.id("login_credentials"));
+
+		WebElement Usernamefield = driver.findElement(By.id("user-name"));
+
+		WebElement Passwordfield = driver.findElement(By.id("password"));
+
+		String path = "D:\\SLA\\Eclipse\\Selenium\\Screenshot\\validinputs.jpg";
+
+		Actions copy = new Actions(driver);
+
+		copy.moveToElement(Accepted_usernames).moveByOffset(-100, 0).doubleClick().keyDown(Keys.CONTROL).sendKeys("c")
+				.perform();
+
+		copy.click(Usernamefield).keyDown(Keys.CONTROL).sendKeys("v").perform();
+
+		copy.moveToElement(Accepted_usernames).moveByOffset(200, 0).doubleClick().keyDown(Keys.CONTROL).sendKeys("c")
+				.perform();
+
+		copy.click(Passwordfield).keyDown(Keys.CONTROL).sendKeys("v").perform();
+
+		WebElement login = driver.findElement(By.id("login-button"));
+
+		login.click();
+
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+		WebElement element = driver.findElement(By.xpath("//a[@id=\"item_4_img_link\"]/img"));
+
+		File source = element.getScreenshotAs(OutputType.FILE);
+
+		File dest = new File(path);
+
+		FileUtils.copyFile(source, dest);
+
+	}
+}
