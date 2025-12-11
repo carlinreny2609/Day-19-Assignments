@@ -1,0 +1,55 @@
+package Seleniumpractise;
+
+import java.io.File;
+import java.io.IOException;
+import java.time.Duration;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Screenshotassignment {
+
+	public static void main(String[] args) throws IOException {
+		// TODO Auto-generated method stub
+		
+		WebDriver driver = new ChromeDriver();
+
+		driver.get("https://www.saucedemo.com/");
+
+		driver.manage().window().maximize();
+
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+		WebElement Accepted_usernames = driver.findElement(By.id("login_credentials"));
+
+		WebElement Usernamefield = driver.findElement(By.id("user-name"));
+		
+		WebElement Passwordfield = driver.findElement(By.id("password"));
+		
+		Usernamefield.sendKeys("abc");
+		
+		Passwordfield.sendKeys("123");
+		
+		WebElement login = driver.findElement(By.id("login-button"));
+
+		login.click();
+		
+		
+		String path = "D:\\SLA\\Eclipse\\Selenium\\Screenshot\\invalidinputs.jpg";
+		
+		TakesScreenshot screenshot = (TakesScreenshot)driver;
+		
+		  File source = screenshot.getScreenshotAs(OutputType.FILE);
+		 
+		  File dest = new File(path);
+		  
+		  FileUtils.copyFile(source, dest);
+		  
+	}
+}
+
